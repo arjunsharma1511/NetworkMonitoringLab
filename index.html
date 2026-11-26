@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A guided lab on network monitoring, packet analysis, and threat indicators.">
+  <title>Tracepoint | Network Monitoring Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="cases.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#desk">Skip to the analysis desk</a>
+  <header class="top" id="home">
+    <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tracepoint</a>
+    <div class="top-tools">
+      <div class="progress-wrap"><span id="progress-label">0 / 18 complete</span><progress id="progress" max="18" value="0" aria-label="Lab completion"></progress></div>
+      <button id="motion" class="quiet" type="button" aria-pressed="false">Pause motion</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">NETWORK MONITORING LAB</p>
+        <h1>Follow the<br>packet.</h1>
+        <p>Who contacted whom? What changed from normal? Replay a supplied capture and build an investigation another analyst can verify.</p>
+        <div class="actions"><button class="primary" id="resume" type="button">Start the lab</button><a href="STUDENT-GUIDE.txt">Student walkthrough</a></div>
+        <p class="meta">18 guided challenges · Allow 65–85 minutes · Work at your own pace</p>
+      </div>
+      <div class="hero-map" role="img" aria-label="Traffic moves from a workstation through a switch to a service. A copy travels from the switch to a monitoring sensor.">
+        <p>WHERE MONITORING SEES TRAFFIC</p>
+        <div class="overview-diagram" aria-hidden="true">
+          <div class="map-node workstation"><span>01</span><b>Workstation</b></div>
+          <div class="map-node switch"><span>02</span><b>Switch</b></div>
+          <div class="map-node service"><span>03</span><b>Service</b></div>
+          <div class="map-node sensor"><span>MON</span><b>Sensor</b></div>
+          <div class="link-line"></div><div class="copy-line"></div>
+          <div class="hero-packet"></div><div class="hero-packet second"></div><div class="hero-copy-packet"></div>
+        </div>
+        <div class="legend"><span><i></i> Original packet</span><span><i></i> Mirrored copy</span></div>
+      </div>
+    </section>
+    <section class="basics" aria-labelledby="basics-title">
+      <h2 id="basics-title">Before your first capture</h2>
+      <div class="basics-grid">
+        <article><h3>Packet</h3><p>A unit of data on the network. Source and destination show which way it travelled.</p></article>
+        <article><h3>Protocol and port</h3><p>A protocol defines how systems communicate. A TCP or UDP port helps identify a service. Check the protocol as well as the port.</p></article>
+        <article><h3>Baseline</h3><p>The expected traffic for a system during a comparable period. Compare host role, destination, timing and volume.</p></article>
+        <article><h3>Threat indicator</h3><p>A clue worth investigating. Record its source, date and reliability, then look for supporting evidence.</p></article>
+      </div>
+      <p class="orientation-note">A capture shows what a sensor observed at a particular place and time. Tools such as Wireshark can inspect authorised captures. This training desk uses supplied, fictional packet records and event logs.</p>
+    </section>
+    <section class="desk" id="desk" aria-labelledby="desk-title">
+      <div class="section-title"><h2 id="desk-title" tabindex="-1">Analysis desk</h2><button class="quiet" id="reset" type="button">Reset progress</button></div>
+      <nav id="captures" class="captures" aria-label="Capture cases"></nav>
+      <div class="case-summary" id="case-summary"></div>
+      <nav id="tasks" class="tasks" aria-label="Challenges in this case"></nav>
+      <article class="mission" id="mission"></article>
+      <section class="capture" aria-labelledby="capture-title">
+        <div class="capture-header"><div><p class="eyebrow">SUPPLIED TRACE</p><h3 id="capture-title">Packet replay</h3></div><div class="replay-actions"><button class="quiet" id="play" type="button">Play trace</button><button class="quiet" id="step" type="button">Step packet</button><button class="quiet" id="rewind" type="button">Rewind</button></div></div>
+        <div class="monitor">
+          <div class="monitor-info"><b>Traffic path</b><span id="replay-position">Ready</span></div>
+          <div class="packet-map" id="packet-map">
+            <div class="map-track" aria-hidden="true"></div><div class="map-mirror" aria-hidden="true"></div>
+            <div id="packet-source" class="traffic-node from">Source</div><div class="traffic-node tap" id="tap">Switch</div><div id="packet-target" class="traffic-node to">Destination</div><div class="traffic-node analyzer" id="analyzer">Sensor</div>
+            <span id="moving" class="marker" hidden aria-hidden="true"></span><span id="mirrored" class="marker mirror-marker" hidden aria-hidden="true"></span>
+          </div>
+          <p id="flow-caption">Play or step through the capture to follow individual packets.</p>
+          <div id="timeline" class="timeline" aria-label="Packet timeline"></div>
+          <p class="timeline-note">Markers show capture order. Select one for the exact time and the gap since the previous packet.</p>
+        </div>
+        <div class="inspector">
+          <section aria-labelledby="table-title" class="packet-list">
+            <h3 id="table-title">Packet list</h3>
+            <form id="filters" class="filters">
+              <label>Host address<input id="host" type="text" placeholder="Either end" autocomplete="off" spellcheck="false"></label>
+              <label>Protocol<select id="protocol"><option value="">All protocols</option><option>DNS</option><option>TCP</option><option>TLS</option><option>SSH</option><option>UDP</option></select></label>
+              <label>Destination port<input id="port" type="number" min="1" max="65535" placeholder="Any" inputmode="numeric"></label>
+              <div class="filter-buttons"><button class="primary" type="submit">Apply filters</button><button class="quiet" id="clear" type="button">Clear</button></div>
+            </form>
+            <p id="match-count" class="meta" aria-live="polite"></p>
+            <div class="table-scroll" tabindex="0" aria-label="Scrollable packet table"><table><thead><tr><th scope="col">Packet</th><th scope="col">Time (UTC)</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Protocol</th><th scope="col">Dst port</th><th scope="col">Summary</th></tr></thead><tbody id="rows"></tbody></table></div>
+          </section>
+          <section class="details" id="details" aria-labelledby="details-title"><h3 id="details-title">Packet details</h3><p>Select a packet number in the list or timeline to inspect it.</p></section>
+        </div>
+      </section>
+      <section class="evidence-section" aria-labelledby="records-title"><div><h3 id="records-title">Supporting records</h3><p>Compare the baseline, logs, and intelligence supplied for this case. Pin the specific record your current investigation needs.</p></div><div id="records" class="records"></div></section>
+      <section class="evidence-section" id="review" aria-labelledby="review-title"><h3 id="review-title">Submit your finding</h3><p id="board" class="board"></p><div id="choices"></div><div class="actions"><button class="primary" id="check" type="button">Check my finding</button><button class="quiet" id="next" type="button" disabled>Next challenge</button></div><p id="feedback" role="status"></p></section>
+    </section>
+    <section class="certificate" id="certificate">
+      <div><p class="eyebrow">COURSE COMPLETION</p><h2>Your certificate</h2><p id="cert-state">Finish all 18 challenges to unlock a downloadable certificate.</p></div>
+      <form id="cert-form" hidden><label for="learner">Name on certificate</label><div class="cert-input"><input id="learner" maxlength="65" autocomplete="name" required><button class="primary">Download PNG</button></div></form>
+    </section>
+  </main>
+  <footer><b>Tracepoint</b><span>Fictional training captures · <a href="STUDENT-GUIDE.txt">Student walkthrough</a></span></footer>
+  <noscript><p>Enable JavaScript to replay the capture and complete the challenges.</p></noscript>
+</body>
+</html>

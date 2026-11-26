@@ -1,0 +1,70 @@
+TRACEPOINT | NETWORK MONITORING AND THREAT INDICATORS
+Student walkthrough
+====================================================
+
+Allow 65–85 minutes for this lab and the reflections. The six fictional
+captures use short, selected packet records. Play the trace for a visual
+replay, or read the same information in the table and packet details.
+
+START
+1. Open index.html or the class lab link.
+2. Watch the original packet and the mirrored copy in the first diagram.
+3. Read the four terms under “Before your first capture.”
+4. Click “Start the lab.” If you have completed challenges on this browser,
+   click “Resume the lab” to open the first unfinished challenge.
+5. Read the case summary and the specific scope in the challenge box.
+   Write down the device, time, and question when the case provides them.
+
+WATCH AND INSPECT
+1. Click “Play trace” to watch a replay. Click “Pause replay” to stop at
+   the current position. “Step packet” advances by one, and “Rewind” resets
+   the replay position. “Pause motion” switches off visual movement.
+2. The moving square shows one packet’s direction. The copied square travels
+   from the switch to the sensor. Each replay step selects a single record.
+3. To narrow the packet list, enter an exact host address as shown in the
+   case, choose a protocol, or enter a destination port. Click “Apply filters.”
+   Filters are combined, and the host field matches either end. Clear
+   the destination port to see reply packets returning to a client port.
+4. Filter settings affect the table. The replay and numbered markers show
+   the full supplied capture. Click “Clear” to restore all the table rows.
+5. Click a packet number in the table or replay timeline. Read “Packet details”
+   for the full timestamp, source and destination ports, host names, and length.
+   On a small screen, the table can also be scrolled sideways.
+6. For timing questions, compare the UTC timestamps of the selected packets.
+   The timeline’s evenly spaced markers show order. The replay speed compresses
+   time, so use packet timestamps for measurements.
+
+PIN AND TEST A FINDING
+1. For each packet the challenge asks for, click its number and then
+   “Pin packet #…” in the details panel.
+2. Read the cards under “Supporting records.” Each card has a record ID,
+   source and date or time. Pin only the relevant record cards.
+3. Under “Submit your finding,” check the list of pinned packet and record IDs.
+   To remove a pin, return to that evidence and click “Unpin.”
+4. Choose the statement the records support and click “Check my finding.”
+   A hint is available in the challenge box. You can retry freely.
+5. Click “Next challenge” when complete. The case and challenge buttons also
+   let you revisit evidence. Each new challenge starts with a clear board.
+
+WHAT TO PRACTISE IN EACH CASE
+1. The morning baseline. Compare a DNS query with its answer, a TCP connection
+   request with its reply, and a TLS setup packet with the expected baseline.
+2. Two uploads. Write down both source devices and destinations. Compare the
+   approved backup schedule with the firewall flow totals. Work out which
+   source provides a packet size and which provides an entire flow’s volume.
+3. The login burst. Read who initiated each SSH connection, then use the
+   file server’s authentication log to establish success or failure.
+4. The repeating signal. Calculate intervals for both devices. Ask the
+   same three questions of each. Is the device expected to do this? Is this
+   destination approved? Does the timing match the baseline?
+5. Two intelligence matches. Record the indicator, date, source and confidence.
+   Compare the old shared IP with the current domain bulletin. Use the TCP
+   response flags to establish how one attempt ended.
+6. Final shift. Write three sentences for another analyst. Record what you
+   observed, explain why the sources agree, and state what remains unknown.
+   Keep the two devices separate as you build the timeline.
+
+DOWNLOAD YOUR CERTIFICATE
+After the header reads “18 / 18 complete,” enter your name in the completion
+section and click “Download PNG.” Progress stays in this browser when storage
+is available. Use the same browser and lab address when returning.
