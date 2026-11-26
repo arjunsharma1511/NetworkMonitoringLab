@@ -59,7 +59,7 @@ const cases = [
       task("Find the name lookup", "Scope: 10.20.4.25 and DNS. Pin the portal query and its matching answer. Leave supporting records unpinned for this task.", [2, 3], [],
         ["The laptop asks the resolver for an address and receives one.", "The resolver sends the browser a password.", "The DNS answer proves a web session completed."], 0,
         "Packets 2 and 3 share the same DNS transaction ID. The reply reverses direction and provides the portal address.", "Filter on the staff IP and DNS. Compare the transaction ID and direction."),
-      task("Read a TCP exchange", "Scope: the staff laptop and portal. Pin the first two TCP setup packets for source port 51522.", [4, 5], [],
+      task("Read a TCP exchange", "Scope: the staff laptop and portal. Pin the first two TCP setup packets for source/destination port 51522.", [4, 5], [],
         ["Both packets originate at the portal.", "The laptop sends SYN to port 443 and the portal replies with SYN, ACK.", "A DNS reply and a TCP reply are interchangeable."], 1,
         "The server reply uses source port 443 and sends back to the laptop’s original source port.", "Filter the staff IP and TCP. Compare the first two flags and both ports."),
       task("Explain the encrypted traffic", "Pin the TLS setup packet sent by the staff laptop and the baseline record covering expected portal use.", [7], ["B1"],
