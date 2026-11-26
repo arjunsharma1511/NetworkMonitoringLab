@@ -116,7 +116,7 @@ const cases = [
     records: [
       record("B3", "Baseline", "Approved administration path", "Server inventory · reviewed 2026-11-15", "The assigned IT administrator uses jump host 10.20.9.10 for file-server SSH. External administration is outside the approved path."),
       record("A3A", "Identity log", "Approved admin login", "File server authentication · 2026-11-16 09:12:01 UTC", "Source 10.20.9.10 · account ops-admin · success · approval CHG-104."),
-      record("A3B", "Identity log", "External failures", "File server authentication · 2026-11-16 09:12:07–09:12:15 UTC", "Source 203.0.113.9 · six failures for backup-service · no success in this log window.")
+      record("A3B", "Identity log", "External failures", "File server authentication · 2026-11-16 09:12:07–09:12:15 UTC", "six failures for backup-service · no success in this log window.")
     ],
     tasks: [
       task("Verify the normal admin path", "Scope: SSH from 10.20.9.10. Pin the jump host’s encrypted SSH packet, the baseline and the successful login record.", [3], ["B3", "A3A"],
