@@ -199,8 +199,8 @@ const cases = [
     packets: trace("14:02:00", [
       [0, "lab", "resolver", "DNS", 54110, 53, 84, "Query A sync-check.example · ID 0x3001"],
       [35, "resolver", "lab", "DNS", 53, 54110, 84, "Response NXDOMAIN · no address · ID 0x3001"],
-      [12000, "finance", "resolver", "DNS", 54120, 53, 84, "Query A sync-check.example · ID 0x3002"],
-      [12031, "resolver", "finance", "DNS", 53, 54120, 100, "Response A sync-check.example → 203.0.113.90 · ID 0x3002"],
+      [12000, "finance - FIN-LT-38", "resolver", "DNS", 54120, 53, 84, "Query A sync-check.example · ID 0x3002"],
+      [12031, "resolver", "finance - FIN-LT-38", "DNS", 53, 54120, 100, "Response A sync-check.example → 203.0.113.90 · ID 0x3002"],
       [13000, "finance", "rare", "TCP", 51691, 443, 74, "SYN"],
       [13073, "rare", "finance", "TCP", 443, 51691, 74, "SYN, ACK"],
       [13080, "finance", "rare", "TCP", 51691, 443, 66, "ACK"],
